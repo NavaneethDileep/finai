@@ -1,0 +1,539 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's financial profile and general settings within the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for identification.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "baseMonthlyIncome": {
+          "type": "number",
+          "description": "The user's regular expected monthly income for budgeting purposes."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The primary currency used by the user (e.g., 'INR', 'USD')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "baseMonthlyIncome",
+        "currency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IncomeEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "IncomeEntry",
+      "type": "object",
+      "description": "Records individual income transactions received by the user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the IncomeEntry entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this income entry belongs to. (Relationship: UserProfile 1:N IncomeEntry)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of income received."
+        },
+        "source": {
+          "type": "string",
+          "description": "The source of the income (e.g., 'Salary', 'Bonus', 'Freelance')."
+        },
+        "receivedDate": {
+          "type": "string",
+          "description": "The date and time when the income was received.",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or details about the income entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the income entry was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the income entry was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "amount",
+        "source",
+        "receivedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Expense",
+      "type": "object",
+      "description": "Records individual expense transactions made by the user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Expense entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this expense belongs to. (Relationship: UserProfile 1:N Expense)"
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the expense (e.g., 'Zomato order', 'Auto fare')."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the expense."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the expense (e.g., 'food', 'transport', 'entertainment', 'bills', 'others')."
+        },
+        "transactionDate": {
+          "type": "string",
+          "description": "The date and time when the expense occurred.",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or additional details about the expense."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the expense entry was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the expense entry was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "description",
+        "amount",
+        "category",
+        "transactionDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subscription",
+      "type": "object",
+      "description": "Manages recurring subscription payments for the user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Subscription entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this subscription belongs to. (Relationship: UserProfile 1:N Subscription)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the subscription service (e.g., 'Netflix', 'Spotify')."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The recurring amount charged for the subscription."
+        },
+        "billingDayOfMonth": {
+          "type": "number",
+          "description": "The day of the month (1-31) when the subscription is typically charged."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the subscription is currently active."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The date when the subscription started.",
+          "format": "date"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the subscription record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the subscription record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "amount",
+        "billingDayOfMonth",
+        "isActive",
+        "startDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialGoal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FinancialGoal",
+      "type": "object",
+      "description": "Tracks specific financial goals set by the user, such as saving for a trip or a down payment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FinancialGoal entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this goal belongs to. (Relationship: UserProfile 1:N FinancialGoal)"
+        },
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the financial goal (e.g., 'Save for Trip to Goa')."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "The total amount of money the user aims to save or achieve for this goal."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "The current amount saved or progress towards the goal."
+        },
+        "targetDate": {
+          "type": "string",
+          "description": "The date by which the user aims to achieve this financial goal.",
+          "format": "date"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional detailed description of the goal."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the financial goal was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the financial goal was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "targetDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Budget": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Budget",
+      "type": "object",
+      "description": "Defines user-set spending limits for specific periods or categories to help manage finances.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Budget entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this budget belongs to. (Relationship: UserProfile 1:N Budget)"
+        },
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the budget (e.g., 'Monthly Food Budget', 'Weekly Spending Limit')."
+        },
+        "budgetType": {
+          "type": "string",
+          "description": "The type of budget, indicating its frequency or scope (e.g., 'Monthly', 'Weekly', 'Category Specific')."
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional. The category to which this budget applies (e.g., 'food', 'transport'). Null if it's an overall budget."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "The maximum amount of money allocated for this budget period/category."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date and time of the budget period.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date and time of the budget period.",
+          "format": "date-time"
+        },
+        "alertThresholdPercentage": {
+          "type": "number",
+          "description": "The percentage of the budget (e.g., 80 for 80%) at which an alert should be triggered."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the budget was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the budget was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "budgetType",
+        "targetAmount",
+        "startDate",
+        "endDate",
+        "alertThresholdPercentage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyExpenseRecord": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WeeklyExpenseRecord",
+      "type": "object",
+      "description": "Stores historical aggregated expense data for specific weeks, used for forecasting and trend analysis.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WeeklyExpenseRecord entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this record belongs to. (Relationship: UserProfile 1:N WeeklyExpenseRecord)"
+        },
+        "weekStartDate": {
+          "type": "string",
+          "description": "The start date of the week for which the expenses are recorded (e.g., Monday of the week).",
+          "format": "date"
+        },
+        "totalExpenseAmount": {
+          "type": "number",
+          "description": "The total sum of all expenses recorded for this specific week."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the weekly expense record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the weekly expense record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "weekStartDate",
+        "totalExpenseAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "The root collection for all user-specific data. Each document's ID corresponds to the `userId` (Firebase Authentication UID), making it inherently owned by that user. This path provides the foundation for all user-owned subcollections, ensuring authorization independence and secure list operations for all contained data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user who owns this profile and all its subcollections."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/incomeEntries/{incomeEntryId}",
+        "definition": {
+          "entityName": "IncomeEntry",
+          "schema": {
+            "$ref": "#/backend/entities/IncomeEntry"
+          },
+          "description": "This subcollection stores individual IncomeEntry records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this income entry belongs."
+            },
+            {
+              "name": "incomeEntryId",
+              "description": "The unique identifier for a specific income entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/expenses/{expenseId}",
+        "definition": {
+          "entityName": "Expense",
+          "schema": {
+            "$ref": "#/backend/entities/Expense"
+          },
+          "description": "This subcollection stores individual Expense records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this expense belongs."
+            },
+            {
+              "name": "expenseId",
+              "description": "The unique identifier for a specific expense."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/subscriptions/{subscriptionId}",
+        "definition": {
+          "entityName": "Subscription",
+          "schema": {
+            "$ref": "#/backend/entities/Subscription"
+          },
+          "description": "This subcollection stores individual Subscription records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this subscription belongs."
+            },
+            {
+              "name": "subscriptionId",
+              "description": "The unique identifier for a specific subscription."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/financialGoals/{financialGoalId}",
+        "definition": {
+          "entityName": "FinancialGoal",
+          "schema": {
+            "$ref": "#/backend/entities/FinancialGoal"
+          },
+          "description": "This subcollection stores individual FinancialGoal records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this financial goal belongs."
+            },
+            {
+              "name": "financialGoalId",
+              "description": "The unique identifier for a specific financial goal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/budgets/{budgetId}",
+        "definition": {
+          "entityName": "Budget",
+          "schema": {
+            "$ref": "#/backend/entities/Budget"
+          },
+          "description": "This subcollection stores individual Budget records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this budget belongs."
+            },
+            {
+              "name": "budgetId",
+              "description": "The unique identifier for a specific budget."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/weeklyExpenseRecords/{weeklyExpenseRecordId}",
+        "definition": {
+          "entityName": "WeeklyExpenseRecord",
+          "schema": {
+            "$ref": "#/backend/entities/WeeklyExpenseRecord"
+          },
+          "description": "This subcollection stores individual WeeklyExpenseRecord records belonging to a user. Access is secured by the parent path's `{userId}` wildcard matching `request.auth.uid`, ensuring authorization independence and secure `list` operations. The document also includes a `userId` field for data integrity and direct querying.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (Firebase Auth UID) of the user to whom this weekly expense record belongs."
+            },
+            {
+              "name": "weeklyExpenseRecordId",
+              "description": "The unique identifier for a specific weekly expense record."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure for the FinAI application strictly adheres to the 'Authorization Independence via Denormalization' and 'Structural Segregation' mandates. All user-specific data is organized under a top-level `users` collection, with individual user profiles residing as documents whose IDs match the Firebase Authentication UID (`/users/{userId}`).\n\nAll subsequent entities (IncomeEntry, Expense, Subscription, FinancialGoal, Budget, WeeklyExpenseRecord) are stored as subcollections under the respective user's profile, following the pattern `/users/{userId}/{collectionName}/{documentId}`. This hierarchical, path-based ownership model is critical for robust security rules and efficient data access.\n\n**Authorization Independence:** By placing all user-owned data within a `/users/{userId}` path where `{userId}` directly corresponds to `request.auth.uid`, authorization rules become extremely simple and atomic. A rule for any document in these subcollections can simply verify `request.auth.uid == resource.data.userId` (for data integrity and direct document access) and, more importantly, `request.auth.uid == request.path.segments[1]` (for path-based security). This structure explicitly eliminates the need for `get()` calls in security rules to check parent document ownership, thus fulfilling the critical 'Authorization Independence' principle. Each document implicitly inherits its authorization context from the path itself.\n\n**QAPs (Rules are not Filters):** This structure inherently supports secure `list` operations (Query Against Permitted Subset). When a user queries their `expenses` (e.g., `/users/currentUserId/expenses`), the query is already scoped to data they own, based on the `userId` in the path. Firestore security rules can then grant `list` access to `match /users/{userId=request.auth.uid}/expenses/{expenseId}`. This ensures that a user can only query their own expenses, and the rules do not need to filter the results, as the query itself is constrained to the authorized subset, preventing data leakage and improving performance. Each document within these subcollections also includes a `userId` field, further reinforcing the ownership for data integrity and direct querying.\n\n**Structural Segregation:** Each collection (`incomeEntries`, `expenses`, `subscriptions`, etc.) is designed to hold documents of a single type with a homogeneous security posture (private to the user). There's no mixing of public and private data or different access levels within the same collection, simplifying security rule logic.\n\n**Data Clarity and Predictability:** Semantic naming conventions are used for paths (`{userId}`, `{incomeEntryId}`) and authorization fields (`userId` within documents), ensuring the data structure is intuitive and easy to debug."
+  }
+}

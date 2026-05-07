@@ -1,0 +1,153 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * FinAI Security Rules
+     *
+     * Core Philosophy: 
+     * This ruleset enforces a strict user-ownership model where all data is private to the 
+     * authenticated user. Access is determined by the document's location within the /users/{userId} 
+     * hierarchy, which aligns with the user's unique Firebase Authentication UID.
+     *
+     * Data Structure:
+     * All application data is nested under top-level user documents: /users/{userId}/...
+     * Subcollections like /incomeEntries, /expenses, /subscriptions, and /budgets are 
+     * scoped directly to the owner's path.
+     *
+     * Key Security Decisions:
+     * 1. Authorization Independence: Rules rely on the {userId} path variable rather than 
+     *    expensive get() calls, ensuring fast and reliable permission checks.
+     * 2. Relational Integrity: During creation, we strictly enforce that the internal 'userId' 
+     *    or 'id' field matches the path parameter to prevent data from being cross-linked.
+     * 3. Prototyping Flexibility: Data shapes and types are not enforced to allow for 
+     *    rapid iteration while maintaining strict access control.
+     * 4. Immutable Ownership: The userId/id field is locked after creation to prevent 
+     *    unauthorized transfer of data ownership.
+     */
+
+    // --- Helper Functions ---
+
+    /** Checks if the user is authenticated with Firebase Auth. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** Combined check for ownership and ensuring the document exists for modifications. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the root UserProfile document.
+     * @path /users/{userId}
+     * @allow (create) if auth.uid matches {userId} and data.id matches {userId}.
+     * @deny (list) if the requester is not the owner of the specific profile.
+     * @principle Self-Creation and Ownership.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Records of individual income transactions.
+       * @path /users/{userId}/incomeEntries/{incomeEntryId}
+       * @allow (create) if auth.uid matches {userId} and userId field matches path.
+       * @deny (create) if incomeEntryId is being written to another user's path.
+       * @principle Authorization Independence via path-based scoping.
+       */
+      match /incomeEntries/{incomeEntryId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Records of individual expense transactions.
+       * @path /users/{userId}/expenses/{expenseId}
+       * @allow (update) if auth.uid matches {userId} and ownership field remains unchanged.
+       * @deny (get) if request is from a different authenticated user.
+       * @principle Path-based ownership with immutable relational fields.
+       */
+      match /expenses/{expenseId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Recurring subscription payment management.
+       * @path /users/{userId}/subscriptions/{subscriptionId}
+       * @allow (list) for the authenticated owner to view their subscription list.
+       * @deny (delete) for any non-owner, even if authenticated.
+       * @principle Structural segregation of private financial data.
+       */
+      match /subscriptions/{subscriptionId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Progress tracking for specific financial savings goals.
+       * @path /users/{userId}/financialGoals/{financialGoalId}
+       * @allow (get) for owner to view their specific goal details.
+       * @deny (create) if the internal userId field is missing or mismatched.
+       * @principle Relational integrity between path and data.
+       */
+      match /financialGoals/{financialGoalId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Spending limits and budget category allocations.
+       * @path /users/{userId}/budgets/{budgetId}
+       * @allow (create) if the user sets a budget under their own profile.
+       * @deny (update) if trying to change the owner of the budget document.
+       * @principle Strict user-ownership model.
+       */
+      match /budgets/{budgetId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Historical aggregated expense data for trends and forecasting.
+       * @path /users/{userId}/weeklyExpenseRecords/{recordId}
+       * @allow (list) for the owner to fetch historical data for charts.
+       * @deny (write) by any system or user not matching the path userId.
+       * @principle Data integrity via path-consistent write validation.
+       */
+      match /weeklyExpenseRecords/{recordId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+  }
+}
